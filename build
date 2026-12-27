@@ -1,0 +1,36 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+export LC_ALL=C.UTF-8
+esbu=${ESBU_DIR:-../esbu}
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+
+# Keep site settings and template overrides local to this build.
+cp -R "$esbu/templates" "$work/templates"
+cp templates/*.html "$work/templates/"
+cp -R src tags.txt "$work/"
+sed -e 's|^SITE=.*|SITE="xemadp.github.io/blog"|' \
+    -e '/^        SUMMARY=/a\
+        if [ -f "$SRC/${filename%.html}.summary" ]; then SUMMARY=$(cat "$SRC/${filename%.html}.summary"); fi' \
+    "$esbu/esbu" > "$work/esbu"
+(cd "$work" && sh -e ./esbu html)
+
+# Only publish generated HTML and CSS after the build succeeds.
+out=$work/dst
+for post in src/*.md; do
+    name=$(basename "$post" .md)
+    page=$out/entries/$name.html
+    # Older esbu versions only put the creation date in a comment.
+    stamp=$(sed -n 's/^<!---the creation date is: \(.*\) --->$/\1/p' "$post" | head -n 1)
+    [ -n "$stamp" ] || { echo "Missing date in $post" >&2; exit 1; }
+    published=$(date -d "$stamp" '+%d %b %Y')
+    if ! grep -Fq "<small>$published</small>" "$page"; then
+        sed -i "0,\|</h1>|s|</h1>|</h1>\\n<small>$published</small>|" "$page"
+    fi
+    grep -Fq "<small>$published</small>" "$page"
+done
+mkdir -p docs/entries docs/tags
+cp "$out"/entries/*.html docs/entries/
+cp "$out"/tags/*.html docs/tags/
+cp "$out"/index.html "$out"/blogpage.html "$out"/style.css docs/

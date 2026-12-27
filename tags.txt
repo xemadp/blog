@@ -1,0 +1,23 @@
+src/linuxjourney.md: minddumps linux life
+src/nethack.md: tutorial linux games
+src/Spanish.md: personal life learning
+src/Dalle2.md: tech dalle2 AI
+src/uni.md: university minddumps life
+src/revolution.md: protests minddumps life iran
+src/rev2.md: protests minddumps life iran
+src/pdxdsrs.md: minddumps life humans
+src/IP.md: technology minddumps
+src/Italian.md: learning latin languages italian
+src/PerfectBlue.md: movies minddumps life
+src/compilerI.md: tutorial technology minddumps learning compilers
+src/compilerII.md: tutorial technology minddumps learning compilers
+src/compilerIII.md: tutorial technology learning compilers commonlisp
+src/blasphemous.md: games
+src/NeverLetGo.md: music
+src/compilerIV.md: tutorial technology learning compilers commonlisp
+src/grouptheoryI.md: minddumps math learning chess
+src/joancrawford.md: music minddumps life
+src/vibes.md: music minddumps life
+src/empiresneverlast.md: university protests life
+src/CielitoLindo.md: music
+src/rev3.md: protests minddumps life iran
