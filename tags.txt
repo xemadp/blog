@@ -21,3 +21,4 @@ src/vibes.md: music minddumps life
 src/empiresneverlast.md: university protests life
 src/CielitoLindo.md: music
 src/rev3.md: protests minddumps life iran
+src/primordialdream.md: technology minddumps
