@@ -6,7 +6,7 @@ src/uni.md: university minddumps life
 src/revolution.md: protests minddumps life iran
 src/rev2.md: protests minddumps life iran
 src/pdxdsrs.md: minddumps life humans
-src/IP.md: technology minddumps
+src/IP.md: technology minddumps internet
 src/Italian.md: learning latin languages italian
 src/PerfectBlue.md: movies minddumps life
 src/compilerI.md: tutorial technology minddumps learning compilers
@@ -22,3 +22,4 @@ src/empiresneverlast.md: university protests life
 src/CielitoLindo.md: music
 src/rev3.md: protests minddumps life iran
 src/primordialdream.md: technology minddumps
+src/offlineiran.md: iran minddumps war internet
